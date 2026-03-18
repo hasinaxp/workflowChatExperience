@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinOps Copilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ─── Main ─── -->
+    <main class="main">
+      <!-- Chat feed -->
+      <section class="chat" id="chat">
+        <div class="chat__feed" id="chatFeed">
+          <!-- Welcome message -->
+          <article class="msg msg--assistant">
+            <div class="msg__avatar">F</div>
+            <div class="msg__body">
+              <div class="msg__content rich-text">
+                <p class="greeting">Welcome back. I'm your FinOps analysis copilot.</p>
+                <p>Ask me anything — PnL breakdowns, variance drilldowns, margin analysis — across any custodian account, bundle, or date range.</p>
+                <div class="suggestions" id="starterSuggestions">
+                  <button class="suggestion-chip" data-prompt="Show me the PnL analysis for Bundle Alpha under Northern Trust for Q1 2026">PnL for Bundle Alpha – Northern Trust Q1</button>
+                  <button class="suggestion-chip" data-prompt="Run a variance analysis on all custodian accounts for January 2026">Variance analysis – All custodians Jan 2026</button>
+                  <button class="suggestion-chip" data-prompt="Compare margin trends for Bundle Gamma vs Bundle Delta, last 6 months">Margin comparison – Gamma vs Delta 6M</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Composer -->
+      <footer class="composer">
+        <form class="composer__form" id="chatForm" autocomplete="off">
+          <div class="composer__input-wrap">
+            <textarea class="composer__input" id="chatInput" rows="1"
+              placeholder="Ask about PnL, variances, margins…" aria-label="Chat input"></textarea>
+            <button class="composer__send" type="submit" aria-label="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
+            </button>
+          </div>
+          <div class="composer__toolbar">
+            <p class="composer__hint">Enter to send · Shift+Enter for new line</p>
+            <label class="debug-toggle" id="debugToggle">
+              <span class="debug-toggle__switch"></span>
+              <span>Debug</span>
+            </label>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
